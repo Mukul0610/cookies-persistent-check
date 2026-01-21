@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Testing - dev.todaygoldrate.site</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .info {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .cookie-display {
+            margin-top: 20px;
+            padding: 10px;
+            background: #fff3cd;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍪 Cookie Persistence Test</h1>
+        <div class="info">
+            <strong>Test:</strong> Check if cookies persist from<br>
+            <code>dev.todaygoldrate.site</code> to <code>www.todaygoldrate.site</code>
+        </div>
+        
+        <button onclick="setCookieAndRedirect()">
+            Set Cookie & Redirect
+        </button>
+        
+        <div id="cookieInfo" class="cookie-display" style="display: none;">
+            Current cookies: <span id="cookies"></span>
+        </div>
+    </div>
+
+    <script>
+        // Display current cookies on page load
+        window.onload = function() {
+            if (document.cookie) {
+                document.getElementById('cookieInfo').style.display = 'block';
+                document.getElementById('cookies').textContent = document.cookie;
+            }
+        };
+
+        function setCookieAndRedirect() {
+            // Set cookie with domain that works across subdomains
+            // The cookie will be accessible on both dev.todaygoldrate.site and www.todaygoldrate.site
+            const cookieName = "xyz";
+            const cookieValue = "mukul0610" + Date.now();
+            const domain = ".todaygoldrate.site"; // Leading dot makes it accessible across all subdomains
+            const path = "/";
+            const maxAge = 3600; // 1 hour
+            
+            // Set the cookie
+            document.cookie = `${cookieName}=${cookieValue}; domain=${domain}; path=${path}; max-age=${maxAge}; SameSite=Lax`;
+            
+            // Show confirmation
+            alert(`Cookie set!\nName: ${cookieName}\nValue: ${cookieValue}\nDomain: ${domain}\n\nRedirecting to www.todaygoldrate.site...`);
+            
+            // Redirect to target site
+            window.location.href = "https://www.todaygoldrate.site/";
+        }
+    </script>
+</body>
+</html>
